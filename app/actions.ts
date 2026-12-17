@@ -44,7 +44,6 @@ export async function createProduct(formData: FormData) {
 
   revalidatePath("/");
   revalidatePath("/dashboard");
-  return { ok: true, message: "Your listing was submitted and is awaiting marketplace review." };
 }
 
 export async function reportProduct(formData: FormData) {
