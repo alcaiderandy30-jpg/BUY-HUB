@@ -58,9 +58,18 @@ Open http://localhost:3000.
 
 All marketplace tables were created on the dedicated development branch. Do not point this app at the production branch until you have reviewed and tested migrations, access controls, backup and release procedures.
 
-## 5. Deployment
+## 5. Deploy to Vercel
 
-Deploy to Vercel or another Next.js host. Add the three environment variables in the deployment dashboard. Add the production app origin to Neon Auth trusted origins before production sign-in. Do not commit `.env.local` or share database credentials.
+Vercel detects this Next.js app automatically; no `vercel.json` is required. Import this repository in Vercel and use the repository root as the project root. Vercel will install dependencies and run `npm run build`.
+
+Add these environment variables in the Vercel project settings for each environment you deploy:
+
+- `DATABASE_URL`: pooled Neon Postgres connection string for the branch used by that environment.
+- `NEON_AUTH_BASE_URL`: Neon Auth URL for that branch.
+- `NEON_AUTH_COOKIE_SECRET`: a private random secret of at least 32 characters; generate a separate value for production with `openssl rand -base64 32`.
+- `WORLDCORE_ADMIN_EMAILS`: optional comma-separated moderator email allowlist.
+
+After the first deployment, add the deployed app origin (for example, `https://your-project.vercel.app`) to Neon Auth trusted origins. Use a Neon production branch for production only after reviewing and testing migrations, access controls, and backups. Never commit `.env.local` or share database credentials.
 
 ## 6. Next implementation stages
 
